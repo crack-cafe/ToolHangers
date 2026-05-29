@@ -29,5 +29,5 @@ kotlin {
 
 application {
 	// Define the main class for the application.
-	mainClass = "MainKt"
+	mainClass = "dev.lizainslie.toolhangers.MainKt"
 }

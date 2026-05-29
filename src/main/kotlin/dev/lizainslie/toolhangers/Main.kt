@@ -1,6 +1,8 @@
-import io.github.ayfri.kore.commands.say
+package dev.lizainslie.toolhangers
+
+import dev.lizainslie.toolhangers.constants.defineTags
+import dev.lizainslie.toolhangers.predicates.definePlacementPredicates
 import io.github.ayfri.kore.dataPack
-import io.github.ayfri.kore.functions.function
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
 
@@ -13,29 +15,9 @@ fun main() {
 		path = Path(outputPathFolder)
 		SystemFileSystem.createDirectories(path)
 
-		recipes {
-			craftingShaped("vertical_tool_rack") {
-				pattern(
-					"T",
-					"A",
-				)
-				keys {
-					"T" to "tripwire_hook"
-					"A" to "armor_stand"
-				}
-			}
-			
-			craftingShaped("vertical_tool_rack") {
-				pattern(
-					"T",
-					"A",
-				)
-				keys {
-					"T" to "tripwire_hook"
-					"A" to "armor_stand"
-				}
-			}
-		}
+		defineTags()
+		defineRecipes()
+		definePlacementPredicates()
 	}
 
 	myDatapack.generateZip()
